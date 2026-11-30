@@ -79,6 +79,21 @@
               <span class="contador" id="contador">0</span>
             </div>
             <textarea id="mensagem" rows="4" maxlength="1000" placeholder="Olá! Vi seu anúncio e gostaria de mais informações 😊"></textarea>
+
+            <div class="ferramentas">
+              <button type="button" class="ferramenta" data-seletor="emojis" aria-expanded="false" aria-controls="seletor">
+                <span aria-hidden="true">😊</span> Emojis
+              </button>
+              <button type="button" class="ferramenta" data-seletor="alt" aria-expanded="false" aria-controls="seletor">
+                <span class="ferramenta__alt" aria-hidden="true">Alt</span> Símbolos ♥ → ©
+              </button>
+            </div>
+
+            <div class="seletor" id="seletor" hidden>
+              <div class="seletor__cats" id="seletor-cats" role="tablist"></div>
+              <div class="seletor__grade" id="seletor-grade"></div>
+              <div class="seletor__rodape" id="seletor-info">Clique para inserir na mensagem</div>
+            </div>
             <div class="chips" aria-label="Sugestões de mensagem">
               <button type="button" class="chip" data-msg="Olá! Gostaria de mais informações.">Informações</button>
               <button type="button" class="chip" data-msg="Olá! Quero fazer um orçamento.">Orçamento</button>
@@ -174,6 +189,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="lib/qrcode.js"></script>
+  <script src="caracteres.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

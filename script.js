@@ -109,6 +109,106 @@
     });
   });
 
+  // ---------- emojis e símbolos ALT ----------
+  const seletor = $("#seletor");
+  const seletorCats = $("#seletor-cats");
+  const seletorGrade = $("#seletor-grade");
+  const seletorInfo = $("#seletor-info");
+  const ferramentas = document.querySelectorAll(".ferramenta");
+  const INFO_PADRAO = "Clique para inserir na mensagem";
+  let tipoSeletor = null;
+
+  ferramentas.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tipo = btn.dataset.seletor;
+      if (tipoSeletor === tipo) return fecharSeletor();
+      abrirSeletor(tipo);
+    });
+  });
+
+  function abrirSeletor(tipo) {
+    tipoSeletor = tipo;
+    ferramentas.forEach((b) => b.setAttribute("aria-expanded", b.dataset.seletor === tipo));
+    seletor.hidden = false;
+    seletorInfo.textContent = tipo === "alt"
+      ? "Passe o mouse para ver o código ALT · clique para inserir"
+      : INFO_PADRAO;
+
+    const grupos = window.CARACTERES[tipo];
+    seletorCats.innerHTML = "";
+    grupos.forEach((g, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "seletor__cat" + (i === 0 ? " ativa" : "");
+      b.textContent = g.nome;
+      b.setAttribute("role", "tab");
+      b.addEventListener("click", () => {
+        seletorCats.querySelectorAll(".seletor__cat").forEach((c) => c.classList.remove("ativa"));
+        b.classList.add("ativa");
+        renderGrade(g, tipo);
+      });
+      seletorCats.appendChild(b);
+    });
+    renderGrade(grupos[0], tipo);
+  }
+
+  function fecharSeletor() {
+    tipoSeletor = null;
+    seletor.hidden = true;
+    ferramentas.forEach((b) => b.setAttribute("aria-expanded", "false"));
+  }
+
+  function renderGrade(grupo, tipo) {
+    seletorGrade.innerHTML = "";
+    seletorGrade.classList.toggle("seletor__grade--alt", tipo === "alt");
+    const itens = tipo === "alt"
+      ? grupo.itens
+      : grupo.itens.split(/\s+/).filter(Boolean).map((e) => [e, null]);
+
+    itens.forEach(([simbolo, codigo]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "caractere" + (codigo ? " caractere--alt" : "");
+      b.title = codigo ? `${simbolo}  ${codigo}` : simbolo;
+      b.setAttribute("aria-label", codigo ? `${simbolo}, ${codigo}` : simbolo);
+      b.textContent = simbolo;
+      if (codigo) {
+        const s = document.createElement("small");
+        s.textContent = codigo;
+        b.appendChild(s);
+        const mostrar = () => {
+          seletorInfo.innerHTML = "";
+          const forte = document.createElement("b");
+          forte.textContent = simbolo;
+          const tecla = document.createElement("kbd");
+          tecla.textContent = codigo;
+          seletorInfo.append(forte, " segure ", tecla, " no teclado numérico (Windows)");
+        };
+        b.addEventListener("mouseenter", mostrar);
+        b.addEventListener("focus", mostrar);
+      }
+      b.addEventListener("click", () => inserirNaMensagem(simbolo));
+      seletorGrade.appendChild(b);
+    });
+  }
+
+  function inserirNaMensagem(texto) {
+    const max = Number(mensagem.maxLength) || Infinity;
+    const ini = mensagem.selectionStart ?? mensagem.value.length;
+    const fim = mensagem.selectionEnd ?? mensagem.value.length;
+    const novo = mensagem.value.slice(0, ini) + texto + mensagem.value.slice(fim);
+    if (novo.length > max) return mostrarToast("Limite de 1000 caracteres atingido");
+    mensagem.value = novo;
+    const pos = ini + texto.length;
+    mensagem.focus({ preventScroll: true });
+    mensagem.setSelectionRange(pos, pos);
+    atualizarContador();
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !seletor.hidden) fecharSeletor();
+  });
+
   // ---------- gerar: WhatsApp ----------
   formWpp.addEventListener("submit", (e) => {
     e.preventDefault();

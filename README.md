@@ -8,6 +8,8 @@ Identidade visual em **laranja forte** e **tons de roxo**.
 
 - **Link de WhatsApp** (`wa.me`) com seletor de país, máscara de telefone brasileiro e validação
 - **Mensagem pronta** opcional, com sugestões rápidas (informações, orçamento, agendamento…)
+- **Seletor de emojis** por categoria (carinhas, corações, negócios, comida, festa…) inserindo direto no cursor
+- **Símbolos de código ALT** (♥ Alt+3, → Alt+26, © Alt+0169, ½ Alt+171…) com o código exibido em cada símbolo
 - **QR Code de qualquer link ou texto** (site, Instagram, cardápio, PIX copia-e-cola…)
 - QR Code em alta resolução (1024 px) com **cor personalizável** e "olhos" em laranja
 - Copiar link, testar link, **baixar PNG** e compartilhar (no celular)
@@ -37,7 +39,8 @@ No VS Code, a extensão **Live Server** também funciona: clique com o botão di
 ```
 ├── index.html     # estrutura da página
 ├── style.css      # identidade visual (laranja + roxo)
-├── script.js      # lógica: link wa.me, QR Code, histórico
+├── script.js      # lógica: link wa.me, QR Code, histórico, seletores
+├── caracteres.js  # listas de emojis e símbolos de código ALT
 └── lib/qrcode.js  # biblioteca qrcode-generator (MIT, Kazuhiko Arase)
 ```
 
