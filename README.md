@@ -32,7 +32,7 @@ No VS Code, a extensão **Live Server** também funciona: clique com o botão di
 
 1. No repositório, vá em **Settings → Pages**
 2. Em *Source*, escolha **Deploy from a branch** → `main` / `root`
-3. Em alguns minutos o site fica no ar em `https://raphaelamarquesvanti.github.io/gerador-de-link/`
+3. Em alguns minutos o site fica no ar em **https://geralink.raphavanti.com.br** (domínio próprio configurado no arquivo `CNAME`)
 
 ## Estrutura
 
