@@ -14,6 +14,7 @@ Identidade visual em **laranja forte** e **tons de roxo**.
 - QR Code em alta resolução (1024 px) com **cor personalizável** e "olhos" em laranja
 - Copiar link, testar link, **baixar PNG** e compartilhar (no celular)
 - **Histórico** dos últimos links gerados (salvo só no seu navegador)
+- **Links e QR Codes que não vencem**: são fixos e funcionam para sempre, enquanto o número ou endereço existir
 - Responsivo e sem cadastro, 100% no navegador: nada é enviado a servidor
 
 ## Como usar

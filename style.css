@@ -97,6 +97,33 @@ svg {
 }
 .hero p { color: var(--texto-suave); font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
 
+.beneficios {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 8px 10px; margin-top: 20px;
+}
+.beneficios li {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.85rem; font-weight: 600; color: var(--roxo-100);
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(123, 44, 191, 0.18); border: 1px solid var(--borda);
+}
+.beneficios li span { color: var(--laranja-2); font-weight: 800; }
+.beneficios li:first-child { border-color: rgba(255, 90, 31, 0.55); background: rgba(255, 90, 31, 0.12); }
+
+/* aviso de validade no resultado */
+.aviso-validade {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 0.84rem; line-height: 1.45; color: var(--texto-suave);
+  padding: 12px 14px; border-radius: 12px;
+  background: rgba(255, 90, 31, 0.08); border: 1px solid rgba(255, 90, 31, 0.35);
+}
+.aviso-validade strong { color: var(--texto); }
+.aviso-validade__icone {
+  flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px;
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 1.05rem; color: #fff; background: var(--laranja);
+}
+
 /* abas */
 .abas {
   display: flex; gap: 6px; width: fit-content; margin: 0 auto 24px;
