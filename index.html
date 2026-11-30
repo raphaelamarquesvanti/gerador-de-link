@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de Link · WhatsApp & QR Code</title>
+  <meta name="description" content="Crie links diretos para WhatsApp com mensagem pronta e gere QR Codes personalizados em segundos." />
+  <meta name="theme-color" content="#1a0b2e" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff5a1f'/><path d='M22 32h20M34 24l8 8-8 8' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="glow glow--orange" aria-hidden="true"></div>
+  <div class="glow glow--purple" aria-hidden="true"></div>
+
+  <header class="topo">
+    <div class="marca">
+      <span class="marca__icone" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></svg>
+      </span>
+      <span class="marca__nome">gera<b>link</b></span>
+    </div>
+    <span class="selo">grátis · sem cadastro</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Seu link de <span class="destaque">WhatsApp</span> e <span class="destaque destaque--roxo">QR Code</span> em segundos.</h1>
+      <p>Digite o número, escreva a mensagem e pronto: link para compartilhar e QR Code para imprimir.</p>
+    </section>
+
+    <div class="abas" role="tablist">
+      <button class="aba ativa" role="tab" aria-selected="true" data-aba="wpp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-4.9A8.5 8.5 0 1 1 8 19.5L3 21z"/></svg>
+        Link de WhatsApp
+      </button>
+      <button class="aba" role="tab" aria-selected="false" data-aba="url">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+        QR de qualquer link
+      </button>
+    </div>
+
+    <div class="grade">
+      <!-- FORMULÁRIO -->
+      <section class="cartao" aria-label="Dados do link">
+        <form id="form-wpp" class="painel" data-painel="wpp" autocomplete="off">
+          <div class="campo">
+            <label for="pais">País</label>
+            <select id="pais">
+              <option value="55" selected>🇧🇷 Brasil (+55)</option>
+              <option value="351">🇵🇹 Portugal (+351)</option>
+              <option value="1">🇺🇸 EUA / Canadá (+1)</option>
+              <option value="54">🇦🇷 Argentina (+54)</option>
+              <option value="56">🇨🇱 Chile (+56)</option>
+              <option value="57">🇨🇴 Colômbia (+57)</option>
+              <option value="52">🇲🇽 México (+52)</option>
+              <option value="595">🇵🇾 Paraguai (+595)</option>
+              <option value="598">🇺🇾 Uruguai (+598)</option>
+              <option value="34">🇪🇸 Espanha (+34)</option>
+              <option value="44">🇬🇧 Reino Unido (+44)</option>
+              <option value="49">🇩🇪 Alemanha (+49)</option>
+              <option value="39">🇮🇹 Itália (+39)</option>
+              <option value="33">🇫🇷 França (+33)</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Número com DDD</label>
+            <input id="telefone" type="tel" inputmode="numeric" placeholder="(11) 91234-5678" required />
+            <small class="dica" id="dica-tel">Só números, com DDD. A gente formata pra você.</small>
+          </div>
+
+          <div class="campo">
+            <div class="campo__topo">
+              <label for="mensagem">Mensagem pronta <span class="opcional">(opcional)</span></label>
+              <span class="contador" id="contador">0</span>
+            </div>
+            <textarea id="mensagem" rows="4" maxlength="1000" placeholder="Olá! Vi seu anúncio e gostaria de mais informações 😊"></textarea>
+            <div class="chips" aria-label="Sugestões de mensagem">
+              <button type="button" class="chip" data-msg="Olá! Gostaria de mais informações.">Informações</button>
+              <button type="button" class="chip" data-msg="Olá! Quero fazer um orçamento.">Orçamento</button>
+              <button type="button" class="chip" data-msg="Olá! Quero agendar um horário.">Agendamento</button>
+              <button type="button" class="chip" data-msg="Olá! Vim pelo Instagram 💜">Vim do Instagram</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--principal">
+            Gerar link e QR Code
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+
+        <form id="form-url" class="painel" data-painel="url" autocomplete="off" hidden>
+          <div class="campo">
+            <label for="url">Link ou texto</label>
+            <input id="url" type="text" placeholder="https://seusite.com.br" required />
+            <small class="dica">Site, Instagram, cardápio, Wi-Fi, PIX copia-e-cola… qualquer texto vira QR.</small>
+          </div>
+          <button type="submit" class="btn btn--principal">
+            Gerar QR Code
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- RESULTADO -->
+      <section class="cartao cartao--resultado" aria-label="Resultado" aria-live="polite">
+        <div class="vazio" id="vazio">
+          <div class="vazio__qr" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p>Seu link e QR Code aparecem aqui.</p>
+        </div>
+
+        <div class="resultado" id="resultado" hidden>
+          <div class="qr-moldura">
+            <canvas id="qr" width="1024" height="1024" aria-label="QR Code gerado"></canvas>
+          </div>
+
+          <div class="cores">
+            <span class="cores__rotulo">Cor do QR</span>
+            <div class="cores__opcoes" role="radiogroup">
+              <button class="cor ativa" style="--c:#2d0a4e" data-cor="#2d0a4e" aria-label="Roxo escuro"></button>
+              <button class="cor" style="--c:#7b2cbf" data-cor="#7b2cbf" aria-label="Roxo"></button>
+              <button class="cor" style="--c:#ff5a1f" data-cor="#ff5a1f" aria-label="Laranja"></button>
+              <button class="cor" style="--c:#111111" data-cor="#111111" aria-label="Preto"></button>
+              <label class="cor cor--custom" aria-label="Cor personalizada">
+                <input type="color" id="cor-custom" value="#9d4edd" />
+              </label>
+            </div>
+          </div>
+
+          <div class="link-box">
+            <input id="link-gerado" type="text" readonly aria-label="Link gerado" />
+            <button class="btn btn--icone" id="copiar" title="Copiar link" aria-label="Copiar link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+          </div>
+
+          <div class="acoes">
+            <a class="btn btn--roxo" id="abrir" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
+              Testar link
+            </a>
+            <button class="btn btn--laranja" id="baixar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+              Baixar PNG
+            </button>
+            <button class="btn btn--contorno" id="compartilhar" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+              Compartilhar
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="historico" id="historico" hidden>
+      <div class="historico__topo">
+        <h2>Gerados recentemente</h2>
+        <button class="link-btn" id="limpar">Limpar</button>
+      </div>
+      <ul id="lista-historico"></ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Feito com 🧡💜 por <a href="https://github.com/raphaelamarquesvanti" target="_blank" rel="noopener">Rapha Vanti</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="lib/qrcode.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
