@@ -50,4 +50,4 @@ HTML, CSS e JavaScript puro · [qrcode-generator](https://github.com/kazuhikoara
 
 ---
 
-Feito por [Rapha Vanti](https://github.com/raphaelamarquesvanti)
+Desenvolvido por [Raphaela Vanti](https://dev.raphavanti.com.br/)
